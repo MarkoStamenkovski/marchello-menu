@@ -1,0 +1,477 @@
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #111111;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+:root {
+    --red: #e32636;
+    --dark: #111111;
+    --card: #1b1b1b;
+    --muted: #a5a5a5;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    background:
+        radial-gradient(circle at top, #292020 0%, #111111 65%);
+    padding: 35px 20px;
+    border-bottom: 1px solid #292929;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    text-align: left;
+}
+
+.logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+.restaurant-info .eyebrow {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.restaurant-info h1 {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.intro {
+    text-align: center;
+    padding: 45px 20px 30px;
+}
+
+.intro p {
+    color: var(--red);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.intro h2 {
+    font-size: 34px;
+    margin: 5px 0;
+    font-weight: 800;
+}
+
+.intro span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================
+   CATEGORY NAVIGATION
+========================= */
+
+.category-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 20px 25px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(17, 17, 17, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #292929;
+}
+
+.category-nav a {
+    text-decoration: none;
+    color: #cccccc;
+    border: 1px solid #383838;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.category-nav a:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+}
+
+/* =========================
+   MENU CONTAINER
+========================= */
+
+.menu-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px 25px 70px;
+}
+
+.menu-section {
+    margin-top: 45px;
+    scroll-margin-top: 100px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 12px;
+}
+
+.section-heading span {
+    color: var(--red);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+/* =========================
+   MENU GRID
+========================= */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* =========================
+   MENU CARD
+========================= */
+
+.menu-card {
+    background: var(--card);
+    border: 1px solid #2d2d2d;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 155px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--red);
+}
+
+.product-info h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 7px;
+    letter-spacing: 0.4px;
+}
+
+.product-info p {
+    font-size: 13px;
+    color: #aaaaaa;
+    line-height: 1.6;
+}
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.product-bottom strong {
+    color: var(--red);
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+/* =========================
+   FEATURED CARD
+========================= */
+
+.menu-card.featured {
+    border-color: rgba(227, 38, 54, 0.65);
+    background: linear-gradient(145deg, #26191a, #1b1b1b 70%);
+}
+
+.featured-label {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 7px;
+}
+
+/* =========================
+   PHOTO BUTTON
+========================= */
+
+.photo-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid var(--red);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.photo-button:hover {
+    background: var(--red);
+}
+
+/* =========================
+   IMAGE MODAL
+========================= */
+
+.image-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.image-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.image-modal img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9);
+    transition: 0.3s ease;
+}
+
+.image-modal.active img {
+    transform: scale(1);
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    color: var(--red);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    text-align: center;
+    background: #0b0b0b;
+    border-top: 1px solid #292929;
+    padding: 35px 20px;
+}
+
+.footer h2 {
+    font-size: 25px;
+    letter-spacing: 3px;
+    font-weight: 900;
+}
+
+.footer p {
+    color: var(--red);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.footer span {
+    display: block;
+    color: #aaaaaa;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.footer small {
+    display: block;
+    color: #666666;
+    margin-top: 20px;
+    font-size: 11px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 650px) {
+
+    .header {
+        padding: 25px 15px;
+    }
+
+    .header-content {
+        gap: 15px;
+    }
+
+    .logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .restaurant-info h1 {
+        font-size: 29px;
+    }
+
+    .restaurant-info .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+    }
+
+    .intro {
+        padding: 35px 15px 25px;
+    }
+
+    .intro h2 {
+        font-size: 28px;
+    }
+
+    .category-nav {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 12px 15px;
+        gap: 8px;
+        scrollbar-width: none;
+    }
+
+    .category-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .category-nav a {
+        white-space: nowrap;
+        font-size: 11px;
+        padding: 8px 13px;
+    }
+
+    .menu-container {
+        padding: 10px 15px 50px;
+    }
+
+    .menu-section {
+        margin-top: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .menu-card {
+        padding: 17px;
+        min-height: 135px;
+    }
+
+    .product-info h3 {
+        font-size: 15px;
+    }
+
+    .product-info p {
+        font-size: 12px;
+    }
+
+    .product-bottom strong {
+        font-size: 18px;
+    }
+
+    .photo-button {
+        font-size: 10px;
+        padding: 8px 10px;
+    }
+
+    .image-modal img {
+        max-width: 100%;
+        max-height: 80vh;
+    }
+
+    .close-modal {
+        top: 10px;
+        right: 18px;
+    }
+}
